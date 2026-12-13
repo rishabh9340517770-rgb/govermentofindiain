@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    background-color: #ffffff;
+    color: #222222;
+    font-family: "Public Sans", Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(100vw);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee-rtl 8.5s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .animate-marquee-rtl {
+    animation-duration: 13s;
+  }
+}
+
+.animate-marquee-rtl:hover,
+.animate-marquee-rtl:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rtl,
+  .animate-result-breathing,
+  .animate-blink-dot,
+  .animate-orange-glow {
+    animation: none !important;
+  }
+}
+
+@keyframes orangeGlow {
+  0% {
+    text-shadow: none;
+    filter: brightness(1);
+  }
+  100% {
+    text-shadow: 0 0 2px #ea651f, 0 0 6px rgba(255, 122, 47, 0.55);
+    filter: brightness(1.06);
+  }
+}
+
+.animate-orange-glow {
+  animation: orangeGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes blinkDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes resultBreathing {
+  0%,
+  100% {
+    opacity: 1;
+    background-color: #fff8f2;
+    box-shadow: 0 0 0 rgba(223, 110, 18, 0);
+  }
+  50% {
+    opacity: 0.72;
+    background-color: #ffd0a8;
+    box-shadow: 0 0 12px rgba(223, 110, 18, 0.35);
+  }
+}
+
+.animate-result-breathing {
+  animation: resultBreathing 1.6s ease-in-out infinite;
+}
+
+.animate-result-breathing:hover {
+  animation-play-state: paused;
+}
+
+.animate-blink-dot {
+  animation: blinkDot 1.2s ease-in-out infinite;
+}
+
